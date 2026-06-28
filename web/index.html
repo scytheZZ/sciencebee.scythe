@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>科普选题库</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">SCIENCE TOPIC LIBRARY</p>
+      <h1>科普选题库</h1>
+      <p class="intro">按学科、等级和规范标签浏览，通过多个关键词交叉检索现象与原理。</p>
+      <label class="search-box" for="search-input">
+        <span aria-hidden="true">⌕</span>
+        <input id="search-input" type="search" autocomplete="off" placeholder="输入关键词，空格表示 AND，例如：液滴 共振">
+        <kbd>/</kbd>
+      </label>
+    </div>
+  </header>
+
+  <main class="layout">
+    <nav class="category-nav" aria-label="学科分类" id="category-nav"></nav>
+
+    <section class="toolbar" aria-label="筛选条件">
+      <div class="filter-group">
+        <span class="filter-label">等级</span>
+        <div class="grade-filter" id="grade-filter"></div>
+      </div>
+      <label class="select-filter">机制
+        <select id="mechanism-filter"><option value="">全部机制</option></select>
+      </label>
+      <label class="select-filter">现象
+        <select id="phenomenon-filter"><option value="">全部现象</option></select>
+      </label>
+      <button class="reset-button" id="reset-button" type="button">重置筛选</button>
+    </section>
+
+    <section class="result-head" aria-live="polite">
+      <div><strong id="result-count">0</strong><span> 个选题</span></div>
+      <p id="active-hint">全部学科 · 按潜力排序</p>
+    </section>
+
+    <section class="topic-list" id="topic-list" aria-label="选题结果"></section>
+    <div class="empty-state" id="empty-state" hidden>
+      <strong>没有匹配的选题</strong>
+      <span>尝试减少关键词，或重置分类和标签筛选。</span>
+    </div>
+  </main>
+
+  <footer>数据来自四本科普书选题汇总 · 共 <span id="footer-count"></span> 个选题</footer>
+  <script src="topics-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
