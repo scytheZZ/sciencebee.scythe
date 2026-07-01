@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f4f6f8">
+  <title>同心介质光路模拟器</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div><strong>同心介质光路模拟器</strong><span>基于斯涅尔定律的二维光线追踪</span></div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-button" id="reset-button" type="button" title="恢复默认设置" aria-label="恢复默认设置">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5"/></svg>
+      </button>
+      <button class="share-button" id="share-button" type="button">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg>
+        分享当前配置
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="controls" aria-label="模拟参数">
+      <section class="control-section">
+        <div class="section-heading"><h2>介质层</h2><button id="add-layer" class="text-button" type="button">+ 添加层</button></div>
+        <p class="section-note">半径从内向外递增，圆外为空气（n = 1.000）</p>
+        <div id="layer-list" class="layer-list"></div>
+      </section>
+
+      <section class="control-section">
+        <h2>光源</h2>
+        <div class="segmented" id="source-types" role="group" aria-label="光源类型">
+          <button type="button" data-value="line">线光</button>
+          <button type="button" data-value="fan">180°</button>
+          <button type="button" data-value="radial">360°</button>
+        </div>
+        <div class="field-grid two-cols">
+          <label>X 坐标<input id="source-x" type="number" step="1"></label>
+          <label>Y 坐标<input id="source-y" type="number" step="1"></label>
+        </div>
+        <label class="range-field" id="angle-field">
+          <span>发射角度 <output id="angle-output">0°</output></span>
+          <input id="source-angle" type="range" min="-180" max="180" step="1">
+        </label>
+        <label class="range-field">
+          <span>光线数量 <output id="ray-count-output">61</output></span>
+          <input id="ray-count" type="range" min="1" max="181" step="2">
+        </label>
+      </section>
+
+      <section class="control-section">
+        <div class="switch-row"><div><h2>吸附轨道</h2><p>拖动光源时约束在同心圆上</p></div><label class="switch"><input id="snap-enabled" type="checkbox"><span></span></label></div>
+        <label>轨道半径<input id="snap-radius" type="number" min="0" step="1"></label>
+        <div class="pending-option" aria-disabled="true">
+          <span>180° 扇面自动朝外</span><span class="status-tag">方案待确认</span>
+        </div>
+      </section>
+
+      <section class="control-section compact">
+        <div class="legend-row"><span><i class="legend-line incident"></i>入射 / 折射</span><span><i class="legend-line reflected"></i>全反射</span></div>
+        <div class="stats"><span>界面计算</span><strong id="trace-count">0</strong></div>
+      </section>
+    </aside>
+
+    <section class="stage" aria-label="光路模拟画布">
+      <div class="canvas-wrap" id="canvas-wrap">
+        <canvas id="optics-canvas"></canvas>
+        <div class="canvas-toolbar">
+          <button class="icon-button" id="zoom-out" type="button" title="缩小" aria-label="缩小"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M8 11h6m2 5 5 5"/></svg></button>
+          <span id="zoom-label">100%</span>
+          <button class="icon-button" id="zoom-in" type="button" title="放大" aria-label="放大"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M8 11h6m-3-3v6m5 2 5 5"/></svg></button>
+          <button class="icon-button" id="fit-view" type="button" title="适应画布" aria-label="适应画布"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M8 21H3v-5m13 5h5v-5"/></svg></button>
+        </div>
+        <div class="coordinates" id="coordinates">x 0 · y 0</div>
+        <div class="drag-hint">拖动黄色光源调整位置</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
